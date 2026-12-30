@@ -101,7 +101,7 @@ function sheet(){
   d.rows.forEach(function(r,i){var y=y0+2*hh+i*rh,m=y+rh/2;for(var j=0;j<8;j++)R(X[j],y,cw[j],rh);
     T(String(i+1),X[7]+cw[7]/2,m,32);T('الصف '+r.c,X[6]+cw[6]/2,m-rh*.17,30);T('عن بعد',X[6]+cw[6]/2,m+rh*.24,22);T(r.s,X[5]+cw[5]/2,m,31,0,0,cw[5]-12);T(r.f,X[4]+cw[4]/2,m-rh*.19,28);T('إلى '+r.e,X[4]+cw[4]/2,m+rh*.21,28);T(r.t,X[3]+cw[3]/2,m,34,0,0,cw[3]-16);sig(sg(r.c,r.t),X[2],y,cw[2],rh);
     if(i<2&&d.res[i]){T(d.res[i],X[1]+cw[1]/2,m,31,0,0,cw[1]-16);sig(sg('r'+i,d.res[i]),X[0],y,cw[0],rh)}});
-  T('مديرة المدرسة: '+(D.P||''),430,1448,32);T('التوقيع: ..............................',430,1512,30);
+  T('مديرة المدرسة: '+(D.P||''),430,1448,32);T('التوقيع: ..............................',430,1512,30);if(D.Q){T('منسقة الاختبارات: '+D.Q,W-430,1448,32);T('التوقيع: ..............................',W-430,1512,30)}
   M.innerHTML='<div class="r"><button id="P1">طباعة</button><button class="o" id="K">رجوع</button></div><p class="m">للحفظ: اضغطي ضغطة طويلة على الكشف واختاري حفظ الصورة، وتقدرين ترسلينها أو تطبعينها.</p><div id="pr"><img id="im" alt="كشف الملاحظة"></div>';
   $('im').src=c.toDataURL('image/png');window.scrollTo(0,0);$('K').onclick=admShow;$('P1').onclick=function(){window.print()}
 }
