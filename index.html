@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no"><title>ملاحظة الاختبارات</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f3;color:#1f2a25;font:17px/1.6 "Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 60px}h1{font-size:22px;margin:4px 0}h2{font-size:18px;margin:22px 0 8px}
+.m{color:#5d6a63;font-size:15px}.c{background:#fff;border:1px solid #d9deda;border-radius:10px;padding:12px 14px;margin:10px 0}
+button,select,input{font:inherit;color:inherit}button{border:1px solid #1d6b4f;background:#1d6b4f;color:#fff;border-radius:9px;padding:10px 16px;min-height:46px;cursor:pointer}
+button.o{background:#fff;color:#1d6b4f}button.q{border:0;background:none;color:#1d6b4f;padding:6px;min-height:36px;text-decoration:underline}button:disabled{opacity:.5}
+select,input{width:100%;padding:10px;border:1px solid #aab5ae;border-radius:8px;background:#fff;min-height:46px}
+.n{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;color:inherit;border:1px solid #cfd6d1;margin:8px 0}
+.n b{display:block}.ok{color:#1d6b4f;font-weight:700;white-space:nowrap}.no{color:#a2521a;white-space:nowrap}
+canvas.p{display:block;width:100%;height:210px;background:#fff;border:2px dashed #8fa097;border-radius:10px;touch-action:none}
+.w{background:#fff6e2;border:1px solid #e4c98b;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}.e{background:#fdecea;border-color:#e3a9a2}
+.r{display:flex;gap:8px;flex-wrap:wrap}.r>*{flex:1}.d button{flex:1;min-width:76px;padding:8px}#im{width:100%;border:1px solid #ccc}
+.sum{display:flex;gap:10px}.sum div{flex:1;text-align:center}.sum b{font-size:24px;display:block}
+@media print{@page{size:A4 landscape;margin:0}body{background:#fff}main>*{display:none!important}main{max-width:none;padding:0}#pr{display:block!important}#pr *{display:none}#pr #im{display:block;border:0;width:100%}}
+</style></head><body><main id="M"><p>لحظة...</p></main><script>
+var U='https://script.google.com/macros/s/AKfycbzNB1n_SY8wO5OF7wlHzEZNLiph-EtSJIuduqiLVYuIHbOkxiR09j7_4ALqPvWEe6RBAw/exec',Q=location.hash.slice(1),K_=(Q.match(/k=(\w+)/)||[])[1]||'',B={a:!!K_,k:K_,x:/(^|&)x\b/.test(Q),T:[],ST:{}},M=document.getElementById('M'),D,ID='',ED=null,BUSY=false;
+function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function call(f,a,ok,no,n){n=n||0;var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},25000);
+fetch(U,{method:'POST',credentials:'omit',redirect:'follow',body:JSON.stringify({f:f,a:a}),signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(o){clearTimeout(t);if(o.e){if(n&&f==='sign'&&/من قبل/.test(o.e))return ok(true);return(no||fail)(o.e)}ok(o.r)},function(){clearTimeout(t);if(n<2)return setTimeout(function(){call(f,a,ok,no,n+1)},1200);(no||fail)('فيه مشكلة بالاتصال، تأكدي من النت وأعيدي المحاولة')})}
+function fail(m){var x=document.getElementById('E');if(!x){M.insertAdjacentHTML('afterbegin','<div class="w e" id="E"></div>');x=document.getElementById('E')}x.textContent=m;window.scrollTo(0,0)}
+function $(i){return document.getElementById(i)}
+function days(cur){return'<div class="r d">'+D.list.map(function(x){return'<button class="'+(x.id===cur?'':'o')+'" data-d="'+x.id+'">'+h(x.n)+'</button>'}).join('')+'</div>'}
+function bindDays(f){M.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){b.disabled=true;ID=b.dataset.d;f()}})}
+/* ---- المعلمات ---- */
+function pubLoad(){call('pub',[ID,B.x],function(r){D=r;ID=r.id;pubShow()})}
+function pubShow(){
+  var s='<h1>توقيع ملاحظة الاختبارات</h1><div class="m">'+h(D.n)+(D.h!==D.n?'، '+h(D.h):'')+'</div>';
+  if(!D.open)s+='<div class="w">التوقيع يفتح يوم الاختبار. تقدرين الحين تجربين طريقة التوقيع، والتجربة ما تنحفظ.</div>';
+  s+='<h2>اضغطي على اسمك</h2>';
+  function row(sl,t,x,ok){return'<button class="n" data-s="'+h(sl)+'"'+(ok?' disabled':'')+'><span><b>'+h(t)+'</b><span class="m">'+x+'</span></span><span class="'+(ok?'ok':'no')+'">'+(ok?'✓ وقعت':'ما وقعت')+'</span></button>'}
+  D.rows.forEach(function(r){s+=row(r.c,r.t,'فصل '+h(r.c)+'، '+h(r.s)+'، من '+h(r.f)+' إلى '+h(r.e),r.ok)});
+  var q='';D.res.forEach(function(r,i){if(r.t)q+=row('r'+i,r.t,'احتياط',r.ok)});if(q)s+='<h2>الاحتياط</h2>'+q;
+  M.innerHTML=s+'<h2>الأيام</h2>'+days(D.id);bindDays(pubLoad);
+  M.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){pad(b.dataset.s)}})
+}
+function pad(sl){
+  var rs=sl==='r0'||sl==='r1',r=rs?D.res[+sl[1]]:D.rows.filter(function(x){return x.c===sl})[0];
+  M.innerHTML='<h1>'+h(r.t)+'</h1><div class="m">'+(rs?'احتياط':'فصل '+h(r.c)+'، '+h(r.s)+'، من '+h(r.f)+' إلى '+h(r.e))+'، '+h(D.n)+'</div>'+(D.open?'':'<div class="w">هذي تجربة، ما تنحفظ</div>')+
+  (rs?'':'<h2>كم عدد الغائبات؟</h2><input id="A" type="number" inputmode="numeric" min="0" max="60" placeholder="اكتبي 0 إذا ما فيه غياب">')+
+  '<h2>وقعي بأصبعك هنا</h2><canvas class="p" id="C"></canvas><button class="q" id="X">مسح التوقيع</button><div class="r"><button id="G">إرسال</button><button class="o" id="K">رجوع</button></div>';
+  window.scrollTo(0,0);var c=$('C'),w=c.clientWidth,H=c.clientHeight,q=Math.max(1,window.devicePixelRatio||1);c.width=w*q;c.height=H*q;var g=c.getContext('2d');g.scale(q,q);g.lineWidth=2.6;g.lineCap=g.lineJoin='round';g.strokeStyle='#16307a';
+  var S=[],cur=null,sc=600/w;
+  function pt(e){var b=c.getBoundingClientRect();return[Math.max(0,Math.min(w,e.clientX-b.left)),Math.max(0,Math.min(H,e.clientY-b.top))]}
+  c.onpointerdown=function(e){e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}cur=[pt(e)];S.push(cur)};
+  c.onpointermove=function(e){if(!cur)return;e.preventDefault();var p=pt(e),l=cur[cur.length-1];if(Math.abs(p[0]-l[0])+Math.abs(p[1]-l[1])<3)return;g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(p[0],p[1]);g.stroke();cur.push(p)};
+  c.onpointerup=c.onpointercancel=function(){cur=null};
+  $('X').onclick=function(){S=[];g.clearRect(0,0,w,H)};$('K').onclick=pubLoad;
+  $('G').onclick=function(){
+    var a=rs?'':$('A').value.trim();if(!rs&&!/^\d{1,2}$/.test(a))return fail('اكتبي عدد الغائبات، وإذا ما فيه غياب اكتبي 0');
+    var n=S.reduce(function(t,x){return t+x.length},0);if(n<8)return fail('وقعي داخل المربع أول');
+    var step=1,z;do{z=S.filter(function(x){return x.length>1}).map(function(x){return x.filter(function(_,i){return i%step===0||i===x.length-1}).map(function(p){return Math.round(p[0]*sc)+','+Math.round(p[1]*sc)}).join(' ')}).join(';');step++}while(z.length>6500);
+    if(!D.open){M.innerHTML='<h1>التجربة تمام ✓</h1><p>توقيعك طلع واضح. يوم الاختبار افتحي نفس الرابط ووقعي.</p><button id="K">رجوع</button>';$('K').onclick=pubLoad;return}
+    var b=this;b.disabled=true;b.textContent='جاري الإرسال...';
+    call('sign',[D.id,sl,r.t,a,z],function(){M.innerHTML='<h1>وصل توقيعك ✓</h1><p>شكرًا '+h(r.t)+'، تقدرين تقفلين الصفحة.</p><button class="o" id="K">رجوع للقائمة</button>';$('K').onclick=pubLoad},function(m){b.disabled=false;b.textContent='إرسال';fail(m)})
+  }
+}
+/* ---- المتابعة ---- */
+function admLoad(q){if(BUSY)return;BUSY=true;call('adm',[B.k,ID,B.x],function(r){BUSY=false;if(q===true&&(ED||$('pr')||r.d.id!==ID))return;D=r;B.T=r.T;B.ST=r.ST;ID=r.d.id;admShow()},function(m){BUSY=false;if(q!==true)fail(m)})}
+function sg(sl,t){var s=D.S[sl];return s&&s.n===t?s:null}
+function admShow(){
+  ED=null;var d=D.d,ok=0,ab=0;d.rows.forEach(function(r){var s=sg(r.c,r.t);if(s){ok++;ab+=s.a||0}});
+  var s='<h1>متابعة الملاحظة</h1><div class="m">'+h(d.n)+(d.h!==d.n?'، '+h(d.h):'')+'</div>'+days(d.id)+'<div class="c sum"><div><b>'+ok+'</b>وقعوا</div><div><b>'+(d.rows.length-ok)+'</b>باقي</div><div><b>'+ab+'</b>غائبات</div></div>';
+  function row(sl,t,x){var g=sg(sl,t),o=D.S[sl];return'<div class="c"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+h(t)+'</b><span class="'+(g?'ok':'no')+'">'+(g?'✓ '+h(g.t):'ما وقعت')+'</span></div><div class="m">'+x+(g&&g.a!=null?'، الغائبات: '+g.a:'')+'</div>'+(o&&!g?'<div class="w">فيه توقيع قديم باسم '+h(o.n)+'، والبديلة لازم توقع باسمها</div>':'')+(g?'<button class="q" data-c="'+h(sl)+'">إلغاء التوقيع</button>':'')+'</div>'}
+  d.rows.forEach(function(r){s+=row(r.c,r.t,'فصل '+h(r.c)+'، '+h(r.s)+'، من '+h(r.f)+' إلى '+h(r.e))});
+  if(d.res[0]||d.res[1]){s+='<h2>الاحتياط</h2>';d.res.forEach(function(t,i){if(t)s+=row('r'+i,t,'احتياط')})}
+  M.innerHTML=s+'<div class="r" style="margin-top:16px"><button id="PR">الكشف والطباعة</button><button class="o" id="ED">تعديل الملاحظات</button></div><button class="q" id="RF">تحديث</button>';
+  bindDays(admLoad);$('RF').onclick=admLoad;$('PR').onclick=sheet;$('ED').onclick=edit;
+  M.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){if(!b.dataset.y){b.dataset.y=1;b.textContent='متأكدة؟ اضغطي مرة ثانية';return}b.disabled=true;call('clr',[B.k,ID,b.dataset.c],function(r){D=r;admShow()})}})
+}
+function opt(v,e){var L=B.T.slice();if(v&&L.indexOf(v)<0)L.push(v);return(e?'<option value="">بدون</option>':'')+L.map(function(t){return'<option'+(t===v?' selected':'')+'>'+h(t)+'</option>'}).join('')+'<option value="+">اسم ثاني...</option>'}
+function edit(){
+  ED=JSON.parse(JSON.stringify(D.d));var S=['لغتي','رياضيات','علوم','إنجليزي'];
+  M.innerHTML='<h1>تعديل '+h(ED.n)+'</h1>'+ED.rows.map(function(r,i){return'<div class="c"><b>فصل '+h(r.c)+'</b><select data-i="'+i+'" data-f="t">'+opt(r.t)+'</select><div class="r" style="margin-top:8px"><select data-i="'+i+'" data-f="s">'+(S.indexOf(r.s)<0?S.concat(r.s):S).map(function(x){return'<option'+(x===r.s?' selected':'')+'>'+h(x)+'</option>'}).join('')+'</select><input data-i="'+i+'" data-f="f" value="'+h(r.f)+'" aria-label="من"><input data-i="'+i+'" data-f="e" value="'+h(r.e)+'" aria-label="إلى"></div><div id="w'+i+'"></div></div>'}).join('')+
+  '<h2>الاحتياط</h2><div class="c"><select data-i="0" data-f="r">'+opt(ED.res[0],1)+'</select><div style="height:8px"></div><select data-i="1" data-f="r">'+opt(ED.res[1],1)+'</select></div><div class="r"><button id="SV">حفظ</button><button class="o" id="K">رجوع بدون حفظ</button></div>';
+  window.scrollTo(0,0);
+  M.querySelectorAll('[data-f]').forEach(function(x){x.onchange=function(){
+    var i=+x.dataset.i,f=x.dataset.f;
+    if(x.value==='+'){var n=document.createElement('input');n.dataset.i=i;n.dataset.f=f;n.placeholder='اكتبي الاسم';n.oninput=function(){put(i,f,n.value.trim())};x.replaceWith(n);put(i,f,'');n.focus();return}
+    put(i,f,x.value.trim())}});
+  $('K').onclick=function(){ED=null;admLoad()};warn();
+  $('SV').onclick=function(){var b=this;b.disabled=true;b.textContent='جاري الحفظ...';call('save',[B.k,ED.id,ED.rows,ED.res],function(r){D=r;admShow();window.scrollTo(0,0)},function(m){b.disabled=false;b.textContent='حفظ';fail(m)})}
+}
+function put(i,f,v){if(f==='r')ED.res[i]=v;else ED.rows[i][f]=v;warn()}
+function warn(){ED.rows.forEach(function(r,i){var w='',l=(B.ST[r.c]||{})[r.s]||[];if(l.indexOf(r.t)>=0)w+='<div class="w">'+h(r.t)+' هي معلمة '+h(r.s)+' لهذا الفصل</div>';ED.rows.forEach(function(q,j){if(j!==i&&r.t&&q.t===r.t)w+='<div class="w">'+h(r.t)+' محطوطة على فصل '+h(q.c)+' بعد</div>'});if(r.t&&ED.res.indexOf(r.t)>=0)w+='<div class="w">'+h(r.t)+' محطوطة احتياط بعد</div>';$('w'+i).innerHTML=w})}
+/* ---- الكشف ---- */
+function sheet(){
+  var d=D.d,W=2246,H=1588,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d'),F='"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif';
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.direction='rtl';g.textBaseline='middle';
+  function T(s,x,y,z,b,al,mw){g.font=(b?'bold ':'')+z+'px '+F;g.fillStyle='#1c1c1c';g.textAlign=al||'center';while(mw&&g.measureText(s).width>mw&&z>18){z-=2;g.font=(b?'bold ':'')+z+'px '+F}g.fillText(s,x,y)}
+  (D.H||[]).forEach(function(s,i){T(s,W-80,82+i*42,28,0,'right')});
+  T('كشف بأسماء الملاحظات اليومي',W/2,190,50,1);
+  T('اليوم: '+d.n,W/2+430,290,34);T('التاريخ: '+d.h,W/2,290,34);T('الفترة: الأولى',W/2-430,290,34);
+  var X=[80],cw=[300,330,330,430,190,190,190,126];cw.forEach(function(w){X.push(X[X.length-1]+w)});
+  var y0=345,hh=64,n=d.rows.length,rh=Math.min(104,Math.floor((1390-y0-2*hh)/n));
+  g.strokeStyle='#666';g.lineWidth=2;
+  function R(x,y,w,h2,f){if(f){g.fillStyle='#e9e9e9';g.fillRect(x,y,w,h2)}g.strokeRect(x,y,w,h2)}
+  var HD=[null,null,'التوقيع','اسم الملاحظة','زمن الاختبار','المادة','مقر اللجنة','اللجنة'];
+  for(var i=2;i<8;i++){R(X[i],y0,cw[i],2*hh,1);T(HD[i],X[i]+cw[i]/2,y0+hh,29,1)}
+  R(X[0],y0,cw[0]+cw[1],hh,1);T('الاحتياط',X[0]+(cw[0]+cw[1])/2,y0+hh/2,29,1);R(X[0],y0+hh,cw[0],hh,1);T('التوقيع',X[0]+cw[0]/2,y0+1.5*hh,29,1);R(X[1],y0+hh,cw[1],hh,1);T('اسم الملاحظة',X[1]+cw[1]/2,y0+1.5*hh,29,1);
+  function sig(s,x,y,w,h2){if(!s)return;var P=s.g.split(';').map(function(q){return q.trim().split(' ').map(function(p){return p.split(',').map(Number)})}),a=[].concat.apply([],P),xs=a.map(function(p){return p[0]}),ys=a.map(function(p){return p[1]}),x1=Math.min.apply(0,xs),y1=Math.min.apply(0,ys),bw=Math.max(1,Math.max.apply(0,xs)-x1),bh=Math.max(1,Math.max.apply(0,ys)-y1),k=Math.min((w-28)/bw,(h2-14)/bh,1.4),ox=x+(w-bw*k)/2,oy=y+(h2-bh*k)/2;g.save();g.strokeStyle='#16307a';g.lineWidth=3.4;g.lineCap=g.lineJoin='round';P.forEach(function(q){g.beginPath();q.forEach(function(p,i){g[i?'lineTo':'moveTo'](ox+(p[0]-x1)*k,oy+(p[1]-y1)*k)});g.stroke()});g.restore()}
+  d.rows.forEach(function(r,i){var y=y0+2*hh+i*rh,m=y+rh/2;for(var j=0;j<8;j++)R(X[j],y,cw[j],rh);
+    T(String(i+1),X[7]+cw[7]/2,m,32);T('الصف '+r.c,X[6]+cw[6]/2,m-rh*.17,30);T('عن بعد',X[6]+cw[6]/2,m+rh*.24,22);T(r.s,X[5]+cw[5]/2,m,31,0,0,cw[5]-12);T(r.f,X[4]+cw[4]/2,m-rh*.19,28);T('إلى '+r.e,X[4]+cw[4]/2,m+rh*.21,28);T(r.t,X[3]+cw[3]/2,m,34,0,0,cw[3]-16);sig(sg(r.c,r.t),X[2],y,cw[2],rh);
+    if(i<2&&d.res[i]){T(d.res[i],X[1]+cw[1]/2,m,31,0,0,cw[1]-16);sig(sg('r'+i,d.res[i]),X[0],y,cw[0],rh)}});
+  T('مديرة المدرسة: '+(D.P||''),430,1448,32);T('التوقيع: ..............................',430,1512,30);
+  M.innerHTML='<div class="r"><button id="P1">طباعة</button><button class="o" id="K">رجوع</button></div><p class="m">للحفظ: اضغطي ضغطة طويلة على الكشف واختاري حفظ الصورة، وتقدرين ترسلينها أو تطبعينها.</p><div id="pr"><img id="im" alt="كشف الملاحظة"></div>';
+  $('im').src=c.toDataURL('image/png');window.scrollTo(0,0);$('K').onclick=admShow;$('P1').onclick=function(){window.print()}
+}
+window.onhashchange=function(){location.reload()};if(B.a){document.title='متابعة ملاحظة الاختبارات';admLoad();setInterval(function(){if(!document.hidden&&!ED&&!$('pr')&&!M.querySelector('[data-y]'))admLoad(true)},20000)}else pubLoad();
+</script></body></html>
