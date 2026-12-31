@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no"><title>توقيع كشف الملاحظة ولجنة الرصد</title>
+<style>*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#f4f6f5;color:#1d2a27;direction:rtl;font-size:16px}
+.top{background:#1f6f5c;color:#fff;padding:14px 16px}
+.top h1{margin:0;font-size:19px}
+.top p{margin:4px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:720px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{margin:0 0 10px;font-size:17px;color:#1f6f5c}
+input[type=text],input[type=password],input[type=tel]{width:100%;padding:12px;font-size:16px;border:1px solid #c9d4d0;border-radius:10px;font-family:inherit}
+button{font-family:inherit;font-size:16px;border:0;border-radius:10px;padding:12px 14px;cursor:pointer}
+.btn{background:#1f6f5c;color:#fff;width:100%}
+.btn:disabled{background:#9db8b0}
+.btn2{background:#e8efec;color:#1f6f5c}
+.btn3{background:#fff;color:#b23b3b;border:1px solid #e3b7b7}
+.small{font-size:13px;color:#5f6f6b}
+.list{max-height:55vh;overflow:auto;margin-top:8px}
+.name{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:right;background:#f7faf9;border:1px solid #e1e8e5;margin:5px 0;padding:12px}
+.badge{font-size:12px;border-radius:20px;padding:3px 9px;background:#fdf0d5;color:#8a5a00;white-space:nowrap}
+.badge.ok{background:#dff3ea;color:#1f6f5c}
+.row{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #eef2f0;padding:10px 2px}
+.row:last-child{border-bottom:0}
+.row input{width:22px;height:22px;margin-top:3px;flex:none}
+.row .t{flex:1}
+.row .t b{color:#1f6f5c}
+.done{color:#1f6f5c;font-size:13px;white-space:nowrap}
+.padbox{border:2px dashed #9fb7af;border-radius:12px;background:#fff;touch-action:none;position:relative}
+.padbox canvas{display:block;width:100%;height:170px;touch-action:none}
+.padbox .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a9b8b3;pointer-events:none;font-size:15px}
+.flex{display:flex;gap:8px}
+.flex>*{flex:1}
+.msg{padding:12px;border-radius:10px;margin:10px 0;font-size:15px}
+.msg.ok{background:#dff3ea;color:#16503f}
+.msg.err{background:#fbe3e3;color:#8b2525}
+.msg.info{background:#eef4ff;color:#23408e}
+.hide{display:none!important}
+.stats{display:flex;gap:8px;text-align:center}
+.stats div{flex:1;background:#f7faf9;border-radius:10px;padding:10px 4px}
+.stats b{display:block;font-size:22px;color:#1f6f5c}
+.bar{height:10px;background:#e4ebe8;border-radius:10px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#1f6f5c}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 4px;border-bottom:1px solid #eef2f0;text-align:right}
+th{color:#5f6f6b;font-weight:normal;font-size:13px}
+.link{background:none;color:#1f6f5c;padding:0;text-decoration:underline;font-size:14px}
+.confirm{background:#fff7e6;border:1px solid #f0d08a;border-radius:10px;padding:12px;margin-top:10px}
+
+.task{background:#f7faf9;border:1px solid #e1e8e5;border-radius:10px;padding:10px 12px;margin:6px 0}
+.task b{color:#1f6f5c}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{flex:1;min-width:80px;background:#e8efec;color:#1f6f5c;padding:10px 6px;font-size:15px}
+.days button.on{background:#1f6f5c;color:#fff}
+.days button small{display:block;font-size:11px;opacity:.85}
+</style></head><body>
+<div class="top"><h1>توقيع كشف الملاحظة ولجنة الرصد</h1><p id="sub"></p></div>
+<div class="wrap">
+ <div id="loading" class="msg info">جاري التحميل…</div>
+ <div id="closed" class="msg err hide">انتهى التوقيع، وتم قفل الرابط.</div>
+ <div id="dayCard" class="card hide">
+  <h2>اختاري اليوم</h2>
+  <div class="days" id="days"></div>
+ </div>
+ <div id="dayClosed" class="msg err hide">التوقيع على كشف هذا اليوم مقفول.</div>
+ <div id="step1" class="card hide">
+  <h2>اختاري اسمك</h2>
+  <input type="text" id="q" placeholder="اكتبي جزء من اسمك للبحث" autocomplete="off">
+  <div class="list" id="names"></div>
+ </div>
+ <div id="step2" class="hide">
+  <div class="card">
+   <div class="flex" style="align-items:center"><h2 id="tname" style="margin:0"></h2><button class="btn2" id="back" style="flex:none">تغيير الاسم</button></div>
+   <p class="small" id="tsum"></p>
+   <div id="tasks"></div>
+  </div>
+  <div class="card" id="signCard">
+   <h2>توقيعك</h2>
+   <p class="small" id="signHint"></p>
+   <div class="padbox"><canvas id="pad"></canvas><div class="hint" id="hint">وقّعي هنا</div></div>
+   <div class="flex" style="margin-top:10px"><button class="btn2" id="clear" style="flex:none">مسح</button><button class="btn" id="sign">توقيع</button></div>
+  </div>
+  <div id="m2"></div>
+ </div>
+</div>
+<script>
+var GS_URL='https://script.google.com/macros/s/AKfycbx1xej-yxThmmCIM2tiy_-h0_Y37v9pIGr3PusqXx242dRpIb_TxHFb3qVoblIkGsjO/exec';
+function gsCall(f,a,ok,no,n){n=n||0;var ro=/^(getState|adminState|adminSigs)$/.test(f),c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},90000);
+fetch(GS_URL,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f:f,a:a}),signal:c?c.signal:undefined})
+.then(function(r){return r.json()}).then(function(o){clearTimeout(t);if(o.e)no(new Error(o.e));else ok(o.r)},function(err){clearTimeout(t);if(n<2&&(ro||f==='sign'))return setTimeout(function(){gsCall(f,a,ok,no,n+1)},1500);no(err)})}
+window.google={script:{}};Object.defineProperty(google.script,'run',{get:function(){var ok=function(){},no=function(){},b={withSuccessHandler:function(f){ok=f;return p},withFailureHandler:function(f){no=f;return p}},p=new Proxy(b,{get:function(t,k){if(k in t)return t[k];return function(){gsCall(k,[].slice.call(arguments),ok,no)}}});return p}});
+
+function makePad(cv,hint){
+ var ctx=cv.getContext('2d'),drawing=false,empty=true,last=null,minX,minY,maxX,maxY;
+ function resize(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;var old=empty?null:cv.toDataURL();cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0b2a6f';ctx.lineWidth=2.6;if(old)clear()}
+ function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+ function ext(p){minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);maxX=Math.max(maxX,p.x);maxY=Math.max(maxY,p.y)}
+ cv.addEventListener('pointerdown',function(e){e.preventDefault();drawing=true;last=pos(e);if(empty){minX=maxX=last.x;minY=maxY=last.y}empty=false;hint.style.display='none';ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,6.3);ctx.fillStyle='#0b2a6f';ctx.fill();try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+ cv.addEventListener('pointermove',function(e){if(!drawing)return;e.preventDefault();var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();ext(p);last=p});
+ function up(){drawing=false}
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',up);
+ function clear(){ctx.clearRect(0,0,cv.width,cv.height);empty=true;hint.style.display=''}
+ function toPng(){
+  var d=window.devicePixelRatio||1,pad=4;
+  var x=Math.max(0,(minX-pad)*d),y=Math.max(0,(minY-pad)*d),w=Math.min(cv.width-x,(maxX-minX+2*pad)*d),h=Math.min(cv.height-y,(maxY-minY+2*pad)*d);
+  var s=Math.min(1,300/w,110/h),o=document.createElement('canvas');o.width=Math.max(1,Math.round(w*s));o.height=Math.max(1,Math.round(h*s));
+  o.getContext('2d').drawImage(cv,x,y,w,h,0,0,o.width,o.height);return o.toDataURL('image/png');
+ }
+ window.addEventListener('resize',function(){resize()});
+ resize();
+ return{clear:clear,isEmpty:function(){return empty},toPng:toPng,resize:resize};
+}
+
+var S=null,D=0,cur=null,pad,PP;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cl(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
+function day(){return S.cfg.days[D]}
+function people(){
+ var P={},order=[],dy=day();
+ function add(n,k,t){n=cl(n);if(!n)return;if(!P[n]){P[n]=[];order.push(n)}P[n].push({k:k,t:t})}
+ dy.obs.forEach(function(r,i){add(r.name,D+':o:'+i,'obs')});
+ dy.rsd.forEach(function(r,i){add(r.name,D+':r:'+i,'rsd')});
+ dy.obs.forEach(function(r,i){add(r.backup,D+':b:'+i,'bak')});
+ if(order.length){add(S.cfg.principal,D+':m','mgr');add(S.cfg.vice,D+':v','vic')}
+ return {P:P,order:order};
+}
+function left(n){return PP.P[n].filter(function(x){return !S.signed[x.k]}).length}
+function drawDays(){
+ var h='';S.cfg.days.forEach(function(d,i){h+='<button data-d="'+i+'" class="'+(i===D?'on':'')+'">'+esc(d.day)+'<small>'+esc(d.date)+'</small></button>'});
+ $('days').innerHTML=h;
+}
+$('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;D=+b.getAttribute('data-d');cur=null;showDay()});
+function showDay(){
+ drawDays();PP=people();$('step2').classList.add('hide');$('m2').innerHTML='';
+ var c=!!S.closed[D];$('dayClosed').classList.toggle('hide',!c);$('step1').classList.toggle('hide',c);
+ $('sub').textContent=[S.cfg.school,[day().day,day().date].filter(Boolean).join(' ')].filter(Boolean).join(' — ');
+ if(!c)drawNames();
+}
+function drawNames(){
+ var q=cl($('q').value),h='';
+ PP.order.forEach(function(n){ if(q && n.indexOf(q)<0) return;
+  var l=left(n); h+='<button class="name" data-n="'+esc(n)+'"><span>'+esc(n)+'</span><span class="badge'+(l?'':' ok')+'">'+(l?'ما وقّعت':'تم التوقيع')+'</span></button>'});
+ $('names').innerHTML=h||'<p class="small">'+(PP.order.length?'ما لقيت اسم بهذا البحث.':'ما فيه أسماء في كشف هذا اليوم للحين.')+'</p>';
+}
+$('names').addEventListener('click',function(e){var b=e.target.closest('.name');if(b)openT(b.getAttribute('data-n'))});
+$('q').addEventListener('input',drawNames);
+function openT(n){cur=n;$('step1').classList.add('hide');$('step2').classList.remove('hide');$('m2').innerHTML='';drawT();window.scrollTo(0,0);setTimeout(function(){pad.resize()},50)}
+$('back').onclick=function(){cur=null;$('step2').classList.add('hide');$('step1').classList.remove('hide');drawNames()};
+function line(a,b){return b?(' · '+a+': '+esc(b)):''}
+function drawT(){
+ var xs=PP.P[cur],l=left(cur),h='',dy=day();
+ $('tname').textContent=cur;
+ xs.forEach(function(x){
+  var i=+(x.k.split(':')[2]||0),st=S.signed[x.k]?'<span class="done"> ✓ تم التوقيع</span>':'';
+  if(x.t==='mgr')h+='<div class="task"><b>توقيع مديرة المدرسة</b>'+st+'<br><span class="small">توقيعك ينحط أسفل كشف الملاحظة وكشف لجنة الرصد لهذا اليوم.</span></div>';
+  else if(x.t==='vic')h+='<div class="task"><b>توقيع '+esc(S.cfg.viceTitle)+'</b>'+st+'<br><span class="small">توقيعك ينحط أسفل كشف الملاحظة وكشف لجنة الرصد لهذا اليوم.</span></div>';
+  else if(x.t==='bak'){var ob=dy.obs[i];h+='<div class="task"><b>احتياط'+(ob.per?' — الفترة '+esc(ob.per):'')+'</b>'+st+'<br><span class="small">'+(ob.subject?'المادة: '+esc(ob.subject):'')+line('زمن الاختبار',ob.time)+'</span></div>'}
+  else if(x.t==='rsd'){var r=dy.rsd[i];h+='<div class="task"><b>لجنة الرصد</b>'+st+'<br><span class="small">الفصول: '+esc(r.classes)+'</span></div>'}
+  else{var o=dy.obs[i];h+='<div class="task"><b>ملاحظة — لجنة رقم '+esc(o.n||i+1)+(o.per?' — الفترة '+esc(o.per):'')+'</b>'+st+'<br><span class="small">'+(o.place?'المقر: '+esc(o.place):'')+line('المادة',o.subject)+line('زمن الاختبار',o.time)+'</span></div>'}
+ });
+ $('tasks').innerHTML=h;
+ $('tsum').textContent=(l?'مهامك في كشف يوم ':'وقّعتِ على كل مهامك في كشف يوم ')+dy.day+' '+dy.date+(l?':':'. شكراً لك.');
+ $('signHint').textContent='وقّعي بإصبعك داخل المربع، والتوقيع ينحط في خاناتك في كشف يوم '+dy.day+' بس.';
+ $('signCard').classList.toggle('hide',!l);
+}
+$('clear').onclick=function(){pad.clear()};
+$('sign').onclick=function(){
+ if(pad.isEmpty()){$('m2').innerHTML='<div class="msg err">وقّعي داخل المربع أول.</div>';return}
+ var img=pad.toPng(); $('sign').disabled=true; $('sign').textContent='جاري الحفظ…';
+ google.script.run.withSuccessHandler(function(res){
+   $('sign').disabled=false;$('sign').textContent='توقيع';
+   if(res.expired){showClosed();return}
+   S=res;PP=people();pad.clear();
+   if(res.dayClosed){showDay();return}
+   if(!PP.P[cur]){showDay();return}
+   drawT();$('m2').innerHTML='<div class="msg ok">تم حفظ توقيعك. شكراً لك.</div>';
+ }).withFailureHandler(function(){$('sign').disabled=false;$('sign').textContent='توقيع';$('m2').innerHTML='<div class="msg err">ما انحفظ التوقيع، تأكدي من الإنترنت وحاولي مرة ثانية.</div>'})
+ .sign(D,cur,img);
+};
+function showClosed(){['loading','dayCard','step1','step2','dayClosed'].forEach(function(i){$(i).classList.add('hide')});$('closed').classList.remove('hide')}
+pad=makePad($('pad'),$('hint'));
+google.script.run.withSuccessHandler(function(s){
+ $('loading').classList.add('hide');
+ if(s.expired){showClosed();return}
+ S=s;D=0;
+ // اليوم الافتراضي: يوم اليوم، أو أقرب يوم جاي
+ for(var i=0;i<S.cfg.days.length;i++){if((S.cfg.days[i].g||'')>=S.today){D=i;break}}
+ $('dayCard').classList.remove('hide');showDay();
+}).withFailureHandler(function(){$('loading').className='msg err';$('loading').textContent='صار خطأ في التحميل، حدّثي الصفحة.'}).getState();
+</script></body></html>
