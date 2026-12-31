@@ -68,11 +68,13 @@ function admShow(){
   M.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){if(!b.dataset.y){b.dataset.y=1;b.textContent='متأكدة؟ اضغطي مرة ثانية';return}b.disabled=true;call('clr',[B.k,ID,b.dataset.c],function(r){D=r;admShow()})}})
 }
 function opt(v,e){var L=B.T.slice();if(v&&L.indexOf(v)<0)L.push(v);return(e?'<option value="">بدون</option>':'')+L.map(function(t){return'<option'+(t===v?' selected':'')+'>'+h(t)+'</option>'}).join('')+'<option value="+">اسم ثاني...</option>'}
-function edit(){
-  ED=JSON.parse(JSON.stringify(D.d));var S=['لغتي','رياضيات','علوم','إنجليزي'];
-  M.innerHTML='<h1>تعديل '+h(ED.n)+'</h1>'+ED.rows.map(function(r,i){return'<div class="c"><b>فصل '+h(r.c)+'</b><select data-i="'+i+'" data-f="t">'+opt(r.t)+'</select><div class="r" style="margin-top:8px"><select data-i="'+i+'" data-f="s">'+(S.indexOf(r.s)<0?S.concat(r.s):S).map(function(x){return'<option'+(x===r.s?' selected':'')+'>'+h(x)+'</option>'}).join('')+'</select><input data-i="'+i+'" data-f="f" value="'+h(r.f)+'" aria-label="من"><input data-i="'+i+'" data-f="e" value="'+h(r.e)+'" aria-label="إلى"></div><div id="w'+i+'"></div></div>'}).join('')+
-  '<h2>الاحتياط</h2><div class="c"><select data-i="0" data-f="r">'+opt(ED.res[0],1)+'</select><div style="height:8px"></div><select data-i="1" data-f="r">'+opt(ED.res[1],1)+'</select></div><div class="r"><button id="SV">حفظ</button><button class="o" id="K">رجوع بدون حفظ</button></div>';
-  window.scrollTo(0,0);
+function edit(k){
+  if(k!==true)ED=JSON.parse(JSON.stringify(D.d));var S=['لغتي','رياضيات','علوم','إنجليزي'];
+  M.innerHTML='<h1>تعديل '+h(ED.n)+'</h1>'+ED.rows.map(function(r,i){var x=(D.B||[]).indexOf(r.c)<0||r.n;return'<div class="c">'+(x?'<div class="r" style="margin-bottom:8px"><input data-i="'+i+'" data-f="c" value="'+h(r.c)+'" maxlength="12" placeholder="اسم الفصل، مثل 1/ب"><button class="o" data-x="'+i+'" style="flex:0 0 auto">حذف</button></div>':'<b>فصل '+h(r.c)+'</b>')+'<select data-i="'+i+'" data-f="t">'+(r.t?'':'<option value="" selected>اختاري الملاحظة</option>')+opt(r.t)+'</select><div class="r" style="margin-top:8px"><select data-i="'+i+'" data-f="s">'+(S.indexOf(r.s)<0?S.concat(r.s):S).map(function(x){return'<option'+(x===r.s?' selected':'')+'>'+h(x)+'</option>'}).join('')+'</select><input data-i="'+i+'" data-f="f" value="'+h(r.f)+'" aria-label="من"><input data-i="'+i+'" data-f="e" value="'+h(r.e)+'" aria-label="إلى"></div><div id="w'+i+'"></div></div>'}).join('')+
+  '<button class="o" id="AD" style="width:100%">+ إضافة فصل</button><h2>الاحتياط</h2><div class="c"><select data-i="0" data-f="r">'+opt(ED.res[0],1)+'</select><div style="height:8px"></div><select data-i="1" data-f="r">'+opt(ED.res[1],1)+'</select></div><div class="r"><button id="SV">حفظ</button><button class="o" id="K">رجوع بدون حفظ</button></div>';
+  if(k!==true)window.scrollTo(0,0);
+  $('AD').onclick=function(){if(ED.rows.length>=16)return fail('وصلتي أكثر عدد للفصول');var q=ED.rows[0];ED.rows.push({c:'',s:q.s,f:q.f,e:q.e,t:'',n:1});edit(true);var z=M.querySelectorAll('[data-f=c]');z[z.length-1].focus()};
+  M.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){ED.rows.splice(+b.dataset.x,1);edit(true)}});
   M.querySelectorAll('[data-f]').forEach(function(x){x.onchange=function(){
     var i=+x.dataset.i,f=x.dataset.f;
     if(x.value==='+'){var n=document.createElement('input');n.dataset.i=i;n.dataset.f=f;n.placeholder='اكتبي الاسم';n.oninput=function(){put(i,f,n.value.trim())};x.replaceWith(n);put(i,f,'');n.focus();return}
